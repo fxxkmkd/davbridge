@@ -1,0 +1,15 @@
+services:
+  davbridge:
+    build: .
+    image: ghcr.io/yourname/davbridge:latest
+    container_name: davbridge
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - davcache:/cache
+
+volumes:
+  davcache:
