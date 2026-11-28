@@ -3,7 +3,7 @@ FROM rclone/rclone:1.76.0
 LABEL org.opencontainers.image.title="davbridge" \
       org.opencontainers.image.description="Expose an FTP/SFTP storage upstream as a standard WebDAV endpoint" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.source="https://github.com/yourname/davbridge"
+      org.opencontainers.image.source="https://github.com/fxxkmkd/davbridge"
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

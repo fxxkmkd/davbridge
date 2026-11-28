@@ -25,7 +25,7 @@ docker run -d --name davbridge -p 8080:8080 \
   -e UPSTREAM_PASS=存储密码 \
   -e WEBDAV_USER=dav \
   -e WEBDAV_PASS=设一个够长的 \
-  ghcr.io/yourname/davbridge:latest
+  ghcr.io/fxxkmkd/davbridge:latest
 ```
 
 然后把客户端指向 `http://localhost:8080`。
@@ -100,7 +100,7 @@ ssh-keyscan -p 22 box.example.com
 Oracle 上整套部署:
 
 ```bash
-git clone https://github.com/yourname/davbridge && cd davbridge
+git clone https://github.com/fxxkmkd/davbridge && cd davbridge
 cp .env.example .env && vi .env
 sudo docker compose up -d
 ```

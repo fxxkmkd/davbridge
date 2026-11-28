@@ -1,7 +1,7 @@
 services:
   davbridge:
     build: .
-    image: ghcr.io/yourname/davbridge:latest
+    image: ghcr.io/fxxkmkd/davbridge:latest
     container_name: davbridge
     restart: unless-stopped
     ports:

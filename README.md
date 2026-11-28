@@ -25,7 +25,7 @@ docker run -d --name davbridge -p 8080:8080 \
   -e UPSTREAM_PASS=your-storage-password \
   -e WEBDAV_USER=dav \
   -e WEBDAV_PASS=pick-something-long \
-  ghcr.io/yourname/davbridge:latest
+  ghcr.io/fxxkmkd/davbridge:latest
 ```
 
 Then point your client at `http://localhost:8080`.
@@ -102,7 +102,7 @@ Nothing here needs a paid plan. Ranked by how well it actually works:
 On Oracle, the whole deployment is:
 
 ```bash
-git clone https://github.com/yourname/davbridge && cd davbridge
+git clone https://github.com/fxxkmkd/davbridge && cd davbridge
 cp .env.example .env && vi .env
 sudo docker compose up -d
 ```
