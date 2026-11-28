@@ -139,7 +139,30 @@ reg add HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters /v BasicAuth
 - Basic auth only. No OAuth, no per-user accounts.
 - No built-in TLS. Terminate it in front.
 - Cold starts are the platform's, not davbridge's — a sleeping container cannot answer `PROPFIND` in time.
-- Throughput is bounded by the CPU of your free tier. 0.1 vCPU moves small files fine and struggles with multi-GB ones.
+- **WebDAV has no resumable upload.** An interrupted upload restarts from zero, in every cache mode.
+
+## Uploading large files
+
+**Check the platform before touching rclone.** Hosting platforms cap the HTTP request body; over the cap you get a `413` and the request never reaches the container, so no rclone flag can help.
+
+On Koyeb's edge the cap measured as exactly **100 MiB (104,857,600 bytes)** — that size returns `201`, one byte more returns `413`. Measure your own platform with a binary search before picking a strategy.
+
+| File size | Strategy |
+|---|---|
+| < 100 MiB | Just upload it, WebDAV handles it |
+| 100 MiB – 2 GB | Use a platform without a body cap (own VPS, Oracle Always Free), or split the file |
+| > 2 GB | Don't use WebDAV. Use `rclone copy` or an FTP client straight to the upstream |
+
+### Choosing a cache mode
+
+`VFS_CACHE_MODE` decides whether large files can pass at all:
+
+- `writes` (default): the whole file is buffered to container disk before upload. Best compatibility, and failed uploads are **retried with exponential backoff**. Costs disk space equal to the file size and writes data twice.
+- `off`: streams straight through, no disk. Roughly twice as fast. Failed uploads **cannot be retried** — you start over.
+
+Measured on a Koyeb free instance (0.1 vCPU, same client, same upstream): `writes` ≈ 4.8 MB/s, `off` ≈ 9.3 MB/s.
+
+If your files always fit under the platform cap, `writes` is the better trade — disk is not a problem and the retry logic saves you from transient network errors. Pick `off` only when you want the speed and can accept a restart.
 
 ## License
 
